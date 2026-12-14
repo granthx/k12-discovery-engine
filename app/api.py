@@ -224,9 +224,9 @@ def create_run_manual_rows(req: ManualRowsRunRequest):
 
 @app.post("/api/runs/replay")
 def create_replay_run(req: ReplayRequest):
-    _run_dir(req.source_run_id)  # validates run_id and checks existence
     if req.w_llm + req.w_embed + req.w_rules <= 0:
         raise HTTPException(422, "At least one ranking weight must be > 0.")
+    _run_dir(req.source_run_id)  # validates run_id and checks existence
     src = _load_run(req.source_run_id)
     jid = _new_job()
     _start(

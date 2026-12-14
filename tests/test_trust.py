@@ -83,10 +83,10 @@ class TestTrustLayer(unittest.TestCase):
         self.assertEqual(quality.verify_integrity(run_dir)["status"], "intact")
 
         csv_path = run_dir / "commenters_ranked.csv"
-        orig = csv_path.read_text(encoding="utf-8")
-        csv_path.write_text(orig + "\nfake,row", encoding="utf-8")
+        orig = csv_path.read_bytes()
+        csv_path.write_bytes(orig + b"\nfake,row")
         self.assertEqual(quality.verify_integrity(run_dir)["status"], "tampered")
-        csv_path.write_text(orig, encoding="utf-8")
+        csv_path.write_bytes(orig)
         self.assertEqual(quality.verify_integrity(run_dir)["status"], "intact")
 
         orig_sup = privacy.SUPPRESSION_FILE

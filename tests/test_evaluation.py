@@ -63,7 +63,7 @@ class TestEvaluationAndReplay(unittest.TestCase):
         self.assertEqual(res.status_code, 200)
         bad = client.post(
             "/api/runs/replay",
-            json={"source_run_id": "20261213-204447-ce0fb6", "w_llm": 0, "w_embed": 0, "w_rules": 0},
+            json={"source_run_id": "nonexistent-run", "w_llm": 0, "w_embed": 0, "w_rules": 0},
         )
         self.assertEqual(bad.status_code, 422)
 
