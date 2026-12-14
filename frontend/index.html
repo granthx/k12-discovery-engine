@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EDXSO — School Influencer Discovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@200;300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">EDXSO</span>
+        <span class="brand-sub">DISCOVERY ENGINE</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#discover">Discover</a>
+        <a href="#posts-section">Posts</a>
+        <a href="#ranked-section">Ranked</a>
+        <a href="#manual-verify-card">Verify</a>
+        <a href="#trust-card">Trust</a>
+        <a href="#eval-card">Benchmark</a>
+      </nav>
+      <div class="nav-right">
+        <div id="status-pills" class="status-strip"></div>
+        <a href="#discover" class="btn btn-primary btn-sm">Run Discovery</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO & COMMAND DECK ==================== -->
+    <section class="hero" id="discover">
+      <div class="container">
+        <div class="hero-kicker">
+          <span class="kicker-dot"></span>
+          <span>LINKEDIN SCHOOL ECOSYSTEM INTELLIGENCE · SIX-STAGE AUDITED PIPELINE</span>
+        </div>
+        <h1 class="display-title">
+          Discovery,<br /><span class="dim">engineered for</span> <span class="accent">K12.</span>
+        </h1>
+        <p class="hero-lead">
+          Start from a search phrase. Extract recent LinkedIn posts and every commenter through compliant providers.
+          Rank school decision-makers with Gemini, embeddings, and 17 automated quality gates.
+        </p>
+
+        <!-- Live 6-stage pipeline telemetry strip -->
+        <div class="signal-strip" id="signal-strip" role="region" aria-label="Live pipeline telemetry">
+          <div class="signal-head">
+            <span id="signal-caption" class="mono-label">LIVE PIPELINE TELEMETRY · IDLE — EXECUTE DISCOVERY OR LOAD A SAVED RUN</span>
+            <div class="signal-legend">
+              <span><i class="leg-dot leg-ok"></i>PASS</span>
+              <span><i class="leg-dot leg-act"></i>ACTIVE / FAIL</span>
+              <span><i class="leg-dot leg-warn"></i>WARN</span>
+              <span><i class="leg-dot leg-idle"></i>QUEUED</span>
+            </div>
+          </div>
+          <div class="signal-grid" id="signal-grid"></div>
+        </div>
+
+        <!-- Command Deck -->
+        <div class="deck" id="input-card">
+          <div class="deck-head">
+            <div class="chapter-tag"><span class="chap-num">01</span> COMMAND DECK · PHRASE INPUT</div>
+            <div class="deck-history">
+              <label for="history-select" class="mono-label">SAVED RUN</label>
+              <select id="history-select"><option value="">— Select previous run —</option></select>
+              <button type="button" id="load-latest-btn" class="btn btn-outline btn-sm hidden">Load Latest</button>
+            </div>
+          </div>
+
+          <form id="run-form" class="deck-form">
+            <div class="field-row">
+              <div class="field grow">
+                <label for="phrase" class="mono-label">SEARCH PHRASE</label>
+                <input id="phrase" value="K12 B2B Sales" placeholder="e.g. K12 B2B Sales" required />
+              </div>
+              <div class="field mode-field">
+                <label for="mode" class="mono-label">COMPLIANT SOURCE</label>
+                <select id="mode"></select>
+              </div>
+              <div class="field num-field">
+                <label for="n-posts" class="mono-label">POSTS</label>
+                <input id="n-posts" type="number" min="1" max="10" value="5" />
+              </div>
+              <div class="field submit-field">
+                <span class="mono-label">&nbsp;</span>
+                <button type="submit" id="run-btn" class="btn btn-primary">Execute Pipeline</button>
+              </div>
+            </div>
+
+            <div id="urls-box" class="sub-drawer hidden">
+              <label for="post-urls" class="mono-label">SUPPLIED LINKEDIN POST URLS (ONE PER LINE)</label>
+              <textarea id="post-urls" rows="4" placeholder="https://www.linkedin.com/posts/..."></textarea>
+            </div>
+
+            <div id="upload-box" class="sub-drawer hidden">
+              <div class="row space">
+                <div>
+                  <label for="upload-file" class="mono-label">USER-EXPORTED JSON OR CSV</label>
+                  <div class="row mt-xs">
+                    <input id="upload-file" type="file" accept=".json,.csv" />
+                  </div>
+                </div>
+                <a href="/api/manual-template" class="btn btn-outline btn-sm">Download CSV Template</a>
+              </div>
+              <p class="hint">Required columns: <code>post_url, commenter_name</code>. Optional: <code>commenter_profile_url, commenter_headline, comment_text</code>. Include headlines for accurate AI ranking.</p>
+            </div>
+          </form>
+
+          <!-- Live 6-stage pipeline console -->
+          <div id="progress-card" class="telemetry hidden">
+            <ol id="stages" class="stages"></ol>
+            <pre id="log" class="console"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RESULTS WORKSPACE ==================== -->
+    <div id="results" class="hidden">
+      <div class="container">
+        <div id="banner" class="banner-stack"></div>
+
+        <!-- 02 · DISCOVERED POSTS -->
+        <section class="chapter" id="posts-section">
+          <div class="chapter-header">
+            <div>
+              <div class="chapter-tag"><span class="chap-num">02</span> POST DISCOVERY</div>
+              <h2 class="section-title">Discovered LinkedIn posts.</h2>
+            </div>
+            <div class="chapter-stat" id="posts-stat"></div>
+          </div>
+          <div class="panel table-wrap">
+            <table id="posts-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Post Link</th>
+                  <th>Author</th>
+                  <th>Date</th>
+                  <th>Snippet</th>
+                  <th class="num">Commenters</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 03 · RANKED COMMENTERS -->
+        <section class="chapter" id="ranked-section">
+          <div class="chapter-header">
+            <div>
+              <div class="chapter-tag"><span class="chap-num">03</span> AI ANALYSIS &amp; RANKING</div>
+              <h2 class="section-title">Ranked school-ecosystem profiles.</h2>
+            </div>
+            <div class="downloads action-bar">
+              <a data-kind="commenters" class="btn btn-outline btn-sm">CSV Ranked</a>
+              <a data-kind="map" class="btn btn-outline btn-sm">CSV Traceability</a>
+              <a data-kind="posts" class="btn btn-outline btn-sm">CSV Posts</a>
+              <a data-kind="json" class="btn btn-outline btn-sm">JSON</a>
+              <a data-kind="snapshot" class="btn btn-outline btn-sm">Raw Snapshot</a>
+              <a data-kind="audit" class="btn btn-outline btn-sm">Audit Manifest</a>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <input id="filter" class="grow" placeholder="Filter by name, headline, role, indicator, explanation…" />
+            <label class="toggle-check">
+              <input type="checkbox" id="review-only" />
+              <span>Needs human review only</span>
+            </label>
+          </div>
+
+          <div class="panel table-wrap">
+            <table id="people-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Score / Signals</th>
+                  <th>Person &amp; Headline</th>
+                  <th>Role · Org · Location</th>
+                  <th>School Indicators</th>
+                  <th>AI Explanation</th>
+                  <th>Trace</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 04 · MANUAL VERIFICATION & CREDIBILITY CHECK -->
+        <section class="chapter" id="manual-verify-card">
+          <div class="chapter-header">
+            <div>
+              <div class="chapter-tag"><span class="chap-num">04</span> GROUND-TRUTH CREDIBILITY</div>
+              <h2 class="section-title">Manual verification &amp; screenshot intake.</h2>
+              <p class="section-sub">
+                Compare pipeline extraction against commenters you observed manually while browsing LinkedIn normally (no unauthorised bots/scrapers),
+                or feed your manually collected list directly through the full AI ranking pipeline.
+              </p>
+            </div>
+            <a href="/api/manual-template" class="btn btn-outline btn-sm">Download CSV Template</a>
+          </div>
+
+          <div class="panel">
+            <div class="tabs" id="manual-tabs">
+              <button type="button" class="tab active" data-tab="screenshot">01 · From Screenshots (Gemini Vision)</button>
+              <button type="button" class="tab" data-tab="csv">02 · Upload Manual CSV</button>
+              <button type="button" class="tab" data-tab="paste">03 · Quick Paste / Add Rows</button>
+            </div>
+
+            <div class="tab-panel" data-panel="screenshot">
+              <div class="field-row">
+                <div class="field">
+                  <label for="ss-post-select" class="mono-label">DISCOVERED POST</label>
+                  <select id="ss-post-select"></select>
+                </div>
+                <div class="field grow">
+                  <label for="ss-post-url" class="mono-label">POST URL</label>
+                  <input id="ss-post-url" placeholder="Or paste LinkedIn post URL" />
+                </div>
+              </div>
+              <div class="row mt">
+                <input id="ss-files" type="file" accept="image/*" multiple />
+                <button type="button" id="ss-extract-btn" class="btn btn-primary btn-sm">Extract Commenters (Vision)</button>
+                <span id="ss-status" class="mono-status"></span>
+              </div>
+              <p class="hint">Screenshots do not expose profile URLs — verification automatically falls back to normalised name matching. Headlines are extracted for AI scoring.</p>
+            </div>
+
+            <div class="tab-panel hidden" data-panel="csv">
+              <div class="row">
+                <input id="verify-csv-file" type="file" accept=".csv" />
+                <button type="button" id="verify-csv-btn" class="btn btn-primary btn-sm">Upload CSV &amp; Verify Now</button>
+                <span id="csv-status" class="mono-status"></span>
+              </div>
+              <p class="hint">Required columns: <code>post_url, commenter_name</code>. Optional: <code>commenter_profile_url, commenter_headline, comment_text</code>.</p>
+            </div>
+
+            <div class="tab-panel hidden" data-panel="paste">
+              <div class="field-row">
+                <div class="field">
+                  <label for="paste-post-select" class="mono-label">DISCOVERED POST</label>
+                  <select id="paste-post-select"></select>
+                </div>
+                <div class="field grow">
+                  <label for="paste-post-url" class="mono-label">POST URL</label>
+                  <input id="paste-post-url" placeholder="Or paste LinkedIn post URL" />
+                </div>
+              </div>
+              <textarea id="paste-lines" rows="4" class="mt-sm" placeholder="One commenter per line:&#10;Name | Headline | Profile URL (optional) | Comment (optional)&#10;Example: Kirupakar Sathyanarayanan | EdTech Advisor &amp; Board Member"></textarea>
+              <div class="row mt-sm">
+                <button type="button" id="paste-add-btn" class="btn btn-primary btn-sm">Add Lines to Manual List</button>
+                <button type="button" id="add-empty-row-btn" class="btn btn-outline btn-sm">+ Add Single Row</button>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="row space">
+              <div class="mono-label">COLLECTED MANUAL GROUND-TRUTH LIST · <span id="manual-count" class="accent">0</span> ROWS</div>
+              <div class="row">
+                <button type="button" id="export-manual-csv-btn" class="btn btn-outline btn-sm">Export Manual CSV</button>
+                <button type="button" id="clear-manual-btn" class="btn btn-outline btn-sm">Clear</button>
+              </div>
+            </div>
+
+            <div class="table-wrap mt-sm">
+              <table id="manual-table">
+                <thead>
+                  <tr>
+                    <th>Post</th>
+                    <th>Name</th>
+                    <th>Headline (for AI scoring)</th>
+                    <th>Profile URL (optional)</th>
+                    <th>Comment</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <div class="row mt">
+              <button type="button" id="run-verify-btn" class="btn btn-primary">Verify Extraction Against Pipeline</button>
+              <button type="button" id="run-manual-ai-btn" class="btn btn-outline">Run Full AI Ranking on Manual List</button>
+              <span id="verify-status" class="mono-status"></span>
+            </div>
+            <p class="hint">Expected non-error differences: post authors are excluded from the pipeline commenter list by default; comments posted after the run show as missing; comment replies are included.</p>
+
+            <div id="verify-result" class="hidden mt-lg">
+              <div class="row space">
+                <div class="mono-label">VERIFICATION REPORT</div>
+                <div class="downloads row" id="verify-downloads">
+                  <a data-kind="verification_md" class="btn btn-outline btn-sm">Download Report (.md)</a>
+                  <a data-kind="verification_json" class="btn btn-outline btn-sm">Download Report (.json)</a>
+                </div>
+              </div>
+              <div id="verify-summary" class="metric-grid mt-sm"></div>
+              <div class="table-wrap mt-sm">
+                <table id="verify-table">
+                  <thead>
+                    <tr>
+                      <th>Post</th>
+                      <th>Manual</th>
+                      <th>Pipeline</th>
+                      <th>Matched</th>
+                      <th>Recall</th>
+                      <th>Precision</th>
+                      <th>Differences</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 · TRUST, SECURITY & AUDIT LAYER -->
+        <section class="chapter" id="trust-card">
+          <div class="chapter-header">
+            <div>
+              <div class="chapter-tag"><span class="chap-num">05</span> TRUST, SECURITY &amp; AUDIT LAYER</div>
+              <h2 class="section-title">Quality gates &amp; cryptographic audit.</h2>
+            </div>
+            <div class="row">
+              <span id="quality-badge" class="badge"></span>
+              <button type="button" id="integrity-btn" class="btn btn-outline btn-sm">Verify SHA-256 Integrity</button>
+              <a id="audit-link" class="btn btn-outline btn-sm">Audit Manifest (.json)</a>
+            </div>
+          </div>
+
+          <div id="trust-metrics" class="metric-grid"></div>
+          <div id="integrity-result" class="integrity-banner hidden"></div>
+
+          <div class="panel mt">
+            <div class="mono-label mb-sm">17 AUTOMATED QUALITY GATES · EVERY PIPELINE FLOOR INSPECTED</div>
+            <div class="table-wrap">
+              <table id="gates-table">
+                <thead>
+                  <tr>
+                    <th>Gate</th>
+                    <th>Stage</th>
+                    <th>Check</th>
+                    <th>Status</th>
+                    <th>Evidence</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="spec-grid mt">
+            <div class="panel">
+              <div class="mono-label">AI GUARDRAILS</div>
+              <ul id="guardrail-list" class="spec-list"></ul>
+            </div>
+            <div class="panel">
+              <div class="mono-label">PRIVACY &amp; DATA PROTECTION</div>
+              <ul id="privacy-list" class="spec-list"></ul>
+            </div>
+            <div class="panel">
+              <div class="mono-label">COST CAPS &amp; TELEMETRY</div>
+              <ul id="usage-list" class="spec-list"></ul>
+            </div>
+          </div>
+
+          <div class="panel replay-deck mt">
+            <div class="row space">
+              <div>
+                <div class="mono-label accent">ZERO-COST SNAPSHOT REPLAY</div>
+                <p class="section-sub mt-xs">Re-run AI scoring and guardrails on this run’s immutable <code>raw_snapshot.json</code> with custom weights — 0 Apify calls.</p>
+              </div>
+              <div class="row">
+                <label class="weight-pill"><span>LLM</span><input id="rw-llm" type="number" min="0" max="1" step="0.1" value="0.5" /></label>
+                <label class="weight-pill"><span>EMB</span><input id="rw-emb" type="number" min="0" max="1" step="0.1" value="0.3" /></label>
+                <label class="weight-pill"><span>RULES</span><input id="rw-rul" type="number" min="0" max="1" step="0.1" value="0.2" /></label>
+                <button type="button" id="replay-btn" class="btn btn-primary btn-sm">Replay ($0 Apify)</button>
+              </div>
+            </div>
+          </div>
+
+          <details class="panel mt">
+            <summary class="mono-label clickable">PIPELINE METHOD &amp; RUNTIME SPEC (JSON)</summary>
+            <pre id="methods" class="console mt-sm"></pre>
+          </details>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==================== 06 · RANKING BENCHMARK & ABLATION ==================== -->
+    <section class="chapter" id="eval-card">
+      <div class="container">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-tag"><span class="chap-num">06</span> RANKING METHODOLOGY VALIDATION</div>
+            <h2 class="section-title">30-profile benchmark &amp; ablation study.</h2>
+            <p class="section-sub">
+              Evaluated on graded profiles including false-positive title traps (e.g. <em>Principal Software Engineer</em>, <em>Director of Engineering</em>),
+              semantic non-title targets, and a live prompt-injection attack.
+            </p>
+          </div>
+          <div class="row">
+            <button type="button" id="run-eval-btn" class="btn btn-primary btn-sm">Run Benchmark</button>
+            <a href="/api/evaluation/download/md" id="eval-dl-md" class="btn btn-outline btn-sm hidden">Report (.md)</a>
+            <a href="/api/evaluation/download/json" id="eval-dl-json" class="btn btn-outline btn-sm hidden">Report (.json)</a>
+          </div>
+        </div>
+        <div id="eval-status" class="mono-status"></div>
+        <div id="eval-body" class="hidden mt">
+          <div id="eval-summary" class="metric-grid"></div>
+          <div class="panel table-wrap mt">
+            <table id="eval-table">
+              <thead>
+                <tr>
+                  <th>Configuration</th>
+                  <th>NDCG@5</th>
+                  <th>NDCG@10</th>
+                  <th>P@5</th>
+                  <th>P@10</th>
+                  <th>Recall@10</th>
+                  <th>MAP</th>
+                  <th>Spearman ρ</th>
+                  <th>Top-10 FP</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-meta">
+        <div>
+          <div class="mono-label">EDXSO SCHOOL INFLUENCER DISCOVERY ENGINE · V1.2</div>
+          <p class="section-sub mt-xs">Compliant LinkedIn post discovery, commenter extraction, hybrid AI ranking (Gemini + Embeddings + Rules), prompt-injection guardrails, and SHA-256 audit provenance.</p>
+        </div>
+        <div class="footer-links">
+          <span class="mono-label">ARCHITECTURE</span>
+          <a href="#discover">01 · Command Deck</a>
+          <a href="#posts-section">02 · Post Discovery</a>
+          <a href="#ranked-section">03 · Ranked Profiles</a>
+          <a href="#manual-verify-card">04 · Manual Verification</a>
+          <a href="#trust-card">05 · Trust &amp; Quality</a>
+          <a href="#eval-card">06 · Ablation Benchmark</a>
+        </div>
+      </div>
+      <div class="wordmark" aria-hidden="true">EDXSO</div>
+    </div>
+  </footer>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>
