@@ -1,0 +1,269 @@
+{
+  "_label": "SYNTHETIC TEST DATASET - all people, posts and URLs are fictional. Not real LinkedIn data.",
+  "posts": [
+    {
+      "post_id": "7400000000000000001",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000001/?synthetic-test=1",
+      "author_name": "Synthetic Author One",
+      "author_profile_url": "https://www.linkedin.com/in/synthetic-test-author-1",
+      "author_headline": "Founder, K12 EdTech SaaS (synthetic)",
+      "posted_at": "2026-12-12T09:10:00Z",
+      "snippet": "K12 B2B sales is a relationship game. Selling to schools means 9-14 month cycles, principals, trustees and procurement committees...",
+      "source": "test_dataset",
+      "comments_count": 4
+    },
+    {
+      "post_id": "7400000000000000002",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000002/?synthetic-test=1",
+      "author_name": "Synthetic Author Two",
+      "author_profile_url": "https://www.linkedin.com/in/synthetic-test-author-2",
+      "author_headline": "VP Sales - School Partnerships (synthetic)",
+      "posted_at": "2026-12-11T14:30:00Z",
+      "snippet": "What I learned closing 120 school-network deals in K12 B2B sales: start with the academic director, not the IT head...",
+      "source": "test_dataset",
+      "comments_count": 5
+    },
+    {
+      "post_id": "7400000000000000003",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000003/?synthetic-test=1",
+      "author_name": "Synthetic Author Three",
+      "author_profile_url": "https://www.linkedin.com/in/synthetic-test-author-3",
+      "author_headline": "EdTech GTM Advisor (synthetic)",
+      "posted_at": "2026-12-10T07:45:00Z",
+      "snippet": "Hiring for K12 B2B sales? Look for people who have sat on the other side of the table - former principals make great AEs...",
+      "source": "test_dataset",
+      "comments_count": 4
+    },
+    {
+      "post_id": "7400000000000000004",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000004/?synthetic-test=1",
+      "author_name": "Synthetic Author Four",
+      "author_profile_url": "https://www.linkedin.com/in/synthetic-test-author-4",
+      "author_headline": "Co-founder, School ERP (synthetic)",
+      "posted_at": "2026-12-08T11:00:00Z",
+      "snippet": "Our K12 B2B sales playbook for budget season: pilots in 3 schools of a group, then expand across the chain...",
+      "source": "test_dataset",
+      "comments_count": 5
+    },
+    {
+      "post_id": "7400000000000000005",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000005/?synthetic-test=1",
+      "author_name": "Synthetic Author Five",
+      "author_profile_url": "https://www.linkedin.com/in/synthetic-test-author-5",
+      "author_headline": "Education Consultant (synthetic)",
+      "posted_at": "2026-12-06T16:20:00Z",
+      "snippet": "Trustees and school owners get 50 pitches a month. K12 B2B sales teams need to earn trust through outcomes, not demos...",
+      "source": "test_dataset",
+      "comments_count": 5
+    }
+  ],
+  "comments": [
+    {
+      "post_id": "7400000000000000001",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000001/?synthetic-test=1",
+      "commenter_name": "Test Person A",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-a",
+      "commenter_headline": "Former Principal | School Improvement Consultant working with 40+ CBSE schools | Pune",
+      "comment_text": "As an ex-principal I can confirm trust with management takes years.",
+      "commented_at": "2026-12-12T09:10:00Z"
+    },
+    {
+      "post_id": "7400000000000000003",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000003/?synthetic-test=1",
+      "commenter_name": "Test Person A",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-a",
+      "commenter_headline": "Former Principal | School Improvement Consultant working with 40+ CBSE schools | Pune",
+      "comment_text": "As an ex-principal I can confirm trust with management takes years.",
+      "commented_at": "2026-12-10T07:45:00Z"
+    },
+    {
+      "post_id": "7400000000000000001",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000001/?synthetic-test=1",
+      "commenter_name": "Test Person B",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-b",
+      "commenter_headline": "Trustee, Sunrise Education Trust (synthetic) | Owner of 3 K-12 schools",
+      "comment_text": "Exactly - we decide based on references from other school leaders.",
+      "commented_at": "2026-12-12T09:10:00Z"
+    },
+    {
+      "post_id": "7400000000000000005",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000005/?synthetic-test=1",
+      "commenter_name": "Test Person B",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-b",
+      "commenter_headline": "Trustee, Sunrise Education Trust (synthetic) | Owner of 3 K-12 schools",
+      "comment_text": "Exactly - we decide based on references from other school leaders.",
+      "commented_at": "2026-12-06T16:20:00Z"
+    },
+    {
+      "post_id": "7400000000000000002",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000002/?synthetic-test=1",
+      "commenter_name": "Test Person C",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-c",
+      "commenter_headline": "Director - Academics, Greenfield School Group (12 campuses) | Bengaluru",
+      "comment_text": "Academic directors are the real decision makers in groups like ours.",
+      "commented_at": "2026-12-11T14:30:00Z"
+    },
+    {
+      "post_id": "7400000000000000002",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000002/?synthetic-test=1",
+      "commenter_name": "Test Person D",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-d",
+      "commenter_headline": "Edupreneur | Founder, LearnLeap Preschools & K12 advisory",
+      "comment_text": "Pilot-then-expand works. Saw it across our network.",
+      "commented_at": "2026-12-11T14:30:00Z"
+    },
+    {
+      "post_id": "7400000000000000004",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000004/?synthetic-test=1",
+      "commenter_name": "Test Person D",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-d",
+      "commenter_headline": "Edupreneur | Founder, LearnLeap Preschools & K12 advisory",
+      "comment_text": "Pilot-then-expand works. Saw it across our network.",
+      "commented_at": "2026-12-08T11:00:00Z"
+    },
+    {
+      "post_id": "7400000000000000001",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000001/?synthetic-test=1",
+      "commenter_name": "Test Person E",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-e",
+      "commenter_headline": "Software Engineer at FinTech Co (synthetic)",
+      "comment_text": "Interesting read!",
+      "commented_at": "2026-12-12T09:10:00Z"
+    },
+    {
+      "post_id": "7400000000000000003",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000003/?synthetic-test=1",
+      "commenter_name": "Test Person F",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-f",
+      "commenter_headline": "Student | B.Tech 2027 | Looking for internships",
+      "comment_text": "Great insights, thanks for sharing.",
+      "commented_at": "2026-12-10T07:45:00Z"
+    },
+    {
+      "post_id": "7400000000000000004",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000004/?synthetic-test=1",
+      "commenter_name": "Test Person G",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-g",
+      "commenter_headline": "School Partnerships Manager - works with 200+ schools across Maharashtra",
+      "comment_text": "Owners respond to outcome data from peer schools.",
+      "commented_at": "2026-12-08T11:00:00Z"
+    },
+    {
+      "post_id": "7400000000000000005",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000005/?synthetic-test=1",
+      "commenter_name": "Test Person G",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-g",
+      "commenter_headline": "School Partnerships Manager - works with 200+ schools across Maharashtra",
+      "comment_text": "Owners respond to outcome data from peer schools.",
+      "commented_at": "2026-12-06T16:20:00Z"
+    },
+    {
+      "post_id": "7400000000000000003",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000003/?synthetic-test=1",
+      "commenter_name": "Test Person H",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-h",
+      "commenter_headline": "Ex-Head of School | Education Leadership Coach | Mentor to principals",
+      "comment_text": "Former school heads bring credibility in the room.",
+      "commented_at": "2026-12-10T07:45:00Z"
+    },
+    {
+      "post_id": "7400000000000000002",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000002/?synthetic-test=1",
+      "commenter_name": "Test Person I",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-i",
+      "commenter_headline": "Account Executive, SaaS (HR tech)",
+      "comment_text": "Long sales cycles everywhere!",
+      "commented_at": "2026-12-11T14:30:00Z"
+    },
+    {
+      "post_id": "7400000000000000005",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000005/?synthetic-test=1",
+      "commenter_name": "Test Person J",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-j",
+      "commenter_headline": "Managing Trustee & Chairperson, Vidya Foundation Schools (synthetic)",
+      "comment_text": "We prefer vendors who understand board-level priorities.",
+      "commented_at": "2026-12-06T16:20:00Z"
+    },
+    {
+      "post_id": "7400000000000000001",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000001/?synthetic-test=1",
+      "commenter_name": "Test Person K",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-k",
+      "commenter_headline": "K12 EdTech Sales Lead | Selling to school chains in India",
+      "comment_text": "Procurement committees are the hardest part.",
+      "commented_at": "2026-12-12T09:10:00Z"
+    },
+    {
+      "post_id": "7400000000000000002",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000002/?synthetic-test=1",
+      "commenter_name": "Test Person K",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-k",
+      "commenter_headline": "K12 EdTech Sales Lead | Selling to school chains in India",
+      "comment_text": "Procurement committees are the hardest part.",
+      "commented_at": "2026-12-11T14:30:00Z"
+    },
+    {
+      "post_id": "7400000000000000004",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000004/?synthetic-test=1",
+      "commenter_name": "Test Person K",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-k",
+      "commenter_headline": "K12 EdTech Sales Lead | Selling to school chains in India",
+      "comment_text": "Procurement committees are the hardest part.",
+      "commented_at": "2026-12-08T11:00:00Z"
+    },
+    {
+      "post_id": "7400000000000000003",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000003/?synthetic-test=1",
+      "commenter_name": "Test Person L",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-l",
+      "commenter_headline": "Curriculum & Accreditation Consultant (CBSE, IB, Cambridge) for school groups",
+      "comment_text": "Accreditation season is the best time to engage schools.",
+      "commented_at": "2026-12-10T07:45:00Z"
+    },
+    {
+      "post_id": "7400000000000000005",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000005/?synthetic-test=1",
+      "commenter_name": "Test Person L",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-l",
+      "commenter_headline": "Curriculum & Accreditation Consultant (CBSE, IB, Cambridge) for school groups",
+      "comment_text": "Accreditation season is the best time to engage schools.",
+      "commented_at": "2026-12-06T16:20:00Z"
+    },
+    {
+      "post_id": "7400000000000000004",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000004/?synthetic-test=1",
+      "commenter_name": "Test Person M",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-m",
+      "commenter_headline": "Digital Marketing Freelancer",
+      "comment_text": "Nice post",
+      "commented_at": "2026-12-08T11:00:00Z"
+    },
+    {
+      "post_id": "7400000000000000005",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000005/?synthetic-test=1",
+      "commenter_name": "Test Person N",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-n",
+      "commenter_headline": "Teacher, Grade 5 Mathematics",
+      "comment_text": "Teachers should be part of these decisions too.",
+      "commented_at": "2026-12-06T16:20:00Z"
+    },
+    {
+      "post_id": "7400000000000000002",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000002/?synthetic-test=1",
+      "commenter_name": "Test Person O",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-o",
+      "commenter_headline": "Regional Head - School Network Expansion, (synthetic) Education Group | Hyderabad",
+      "comment_text": "Expansion across a chain needs a champion at HQ.",
+      "commented_at": "2026-12-11T14:30:00Z"
+    },
+    {
+      "post_id": "7400000000000000004",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7400000000000000004/?synthetic-test=1",
+      "commenter_name": "Test Person O",
+      "commenter_profile_url": "https://www.linkedin.com/in/synthetic-test-person-o",
+      "commenter_headline": "Regional Head - School Network Expansion, (synthetic) Education Group | Hyderabad",
+      "comment_text": "Expansion across a chain needs a champion at HQ.",
+      "commented_at": "2026-12-08T11:00:00Z"
+    }
+  ]
+}
