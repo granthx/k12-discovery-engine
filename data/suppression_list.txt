@@ -1,0 +1,3 @@
+# Suppression (opt-out) list - people listed here are never analysed or exported.
+# One entry per line: a LinkedIn profile URL, or name:<Full Name>
+# Entries are added automatically by the erasure endpoint (DELETE /api/privacy/person).
